@@ -1,5 +1,13 @@
 <!-- https://developers.home-assistant.io/docs/add-ons/presentation#keeping-a-changelog -->
 
+## 2026.12.28-test.4
+
+- Integrate upstream skill v2026.12.3 and add-on v2026.12.1, preserving the fork's test slug, port, user routing and invocation name.
+- Normalize spoken German episode numbers (including spaced compounds) before catalogue search and exact episode matching.
+- Retry compact series-and-number queries and preserve the original title search if a number-word interpretation fails.
+- Keep the stock invocation name and recommend native Echo Show metadata with APL disabled.
+- Signed skill image from commit d0aceb1b852409f2ec3189d05702947bd33f8c6c.
+
 ## 2026.12.28-test.3
 
 - Resolve audiobook series from author metadata and require the requested episode number.
@@ -19,6 +27,12 @@
 - Experimental fork: assigns a Music Assistant user to each mapped Echo for scoped search and playback.
 - Separate slug, image and host port 5001 keep the installed production add-on untouched.
 - Signed skill image from commit 4a842aa61f21bd0d934c9345158f8605bbc19e6c. Live multi-user Alexa/Deezer validation is still required.
+
+## Upstream 2026.12.1
+
+- Upstream bundles skill v2026.12.3, restores Music Assistant 2.11 live-page stream and transport controls, and shows native Echo Show metadata when APL is off.
+- Upstream release-drafter and Echo Show documentation updates are incorporated. The APL Video reset remains under investigation.
+- The fork retains the existing invocation name and its separate test image, version and slug.
 
 ## 2026.12.0
 
