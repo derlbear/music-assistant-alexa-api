@@ -1,0 +1,38 @@
+name: Publish fork test add-on
+
+on:
+  push:
+    branches: [test-per-device-ma-user]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  host-tests:
+    if: github.repository == 'derlbear/music-assistant-alexa-api' && github.ref == 'refs/heads/test-per-device-ma-user'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      - run: |
+          python -m pip install -r requirements-test.txt
+          python -m pytest tests/ -q
+  runtime:
+    needs: host-tests
+    uses: ./.github/workflows/runtime.yaml
+    permissions:
+      contents: read
+  publish:
+    needs: [host-tests, runtime]
+    uses: ./.github/workflows/image.yaml
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+    with:
+      publish: true

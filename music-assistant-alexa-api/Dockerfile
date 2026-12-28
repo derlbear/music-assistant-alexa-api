@@ -3,7 +3,7 @@
 # 3.12 environment (with the verifier/certvalidator patches applied), ASK CLI,
 # the skill code and the assets. This layer adds the add-on runtime glue.
 # The tag+digest here and in build.yaml must stay identical — see AGENTS.md.
-ARG BUILD_FROM=ghcr.io/timlaing/music-assistant-skill:v2026.12.0@sha256:72e19cf3a99cba4cb77f32e3fd25e1ec2203cf1bf90c2e7a8fa38b5f76da1741
+ARG BUILD_FROM=ghcr.io/derlbear/music-assistant-skill-test:test-4a842aa61f21bd0d934c9345158f8605bbc19e6c@sha256:2f68164e2d7a7edb85971a95f6ab021fa5497c3638beb45b38c5e146ac724826
 FROM $BUILD_FROM
 
 # Serve with gunicorn instead of the skill image's Flask dev server, using the

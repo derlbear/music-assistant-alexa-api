@@ -37,7 +37,9 @@ jobs:
           # shipped code; check it out at the release tag the image was built
           # from so the tests always match the baked-in application.
           ref="${base%@*}"
-          echo "skill_ref=${ref##*:}" >> "$GITHUB_OUTPUT"
+          tag="${ref##*:}"
+          [[ "$tag" =~ ^test-[0-9a-f]{40}$ ]] || { echo "Invalid skill test tag"; exit 1; }
+          echo "skill_ref=${tag#test-}" >> "$GITHUB_OUTPUT"
       # The two steps below check out and then *execute* the skill repo's test
       # suite, so the release tag parsed out of build.yaml has to be treated as
       # untrusted input: a moved, foreign or unsigned tag would otherwise run
@@ -53,13 +55,13 @@ jobs:
         uses: home-assistant/builder/actions/cosign-verify@7412f0023ea9b6e58e8bb5059f1660f51376f49a # 2026.09.0
         with:
           image: ${{ steps.pin.outputs.base }}
-          cosign-identity: https://github.com/timlaing/music-assistant-alexa-skill/.*
+          cosign-identity: https://github.com/derlbear/music-assistant-alexa-skill/\.github/workflows/fork-test-image\.yml@refs/heads/feature/per-device-ma-user
           cosign-issuer: https://token.actions.githubusercontent.com
           allow-failure: false
       - name: Check out skill tests at the pinned release tag
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repository: timlaing/music-assistant-alexa-skill
+          repository: derlbear/music-assistant-alexa-skill
           ref: ${{ steps.pin.outputs.skill_ref }}
           path: music-assistant-alexa-api/skill-api
           persist-credentials: false

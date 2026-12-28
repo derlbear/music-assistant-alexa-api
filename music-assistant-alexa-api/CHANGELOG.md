@@ -1,5 +1,11 @@
 <!-- https://developers.home-assistant.io/docs/add-ons/presentation#keeping-a-changelog -->
 
+## 2026.12.28-test.1
+
+- Experimental fork: assigns a Music Assistant user to each mapped Echo for scoped search and playback.
+- Separate slug, image and host port 5001 keep the installed production add-on untouched.
+- Signed skill image from commit 4a842aa61f21bd0d934c9345158f8605bbc19e6c. Live multi-user Alexa/Deezer validation is still required.
+
 ## 2026.12.0
 
 - The bundled skill moves to the cosign-signed `ghcr.io/timlaing/music-assistant-skill:v2026.12.0` image, and the add-on adopts the same calendar version so a matching add-on/skill pair is obvious.

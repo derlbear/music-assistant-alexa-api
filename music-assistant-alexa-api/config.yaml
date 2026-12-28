@@ -1,9 +1,9 @@
 # https://developers.home-assistant.io/docs/add-ons/configuration#add-on-config
-name: Music Assistant Alexa API add-on
-version: "2026.12.0"
-slug: ma_alexa_api
-description: Music Assistant Alexa API add-on
-url: "https://github.com/timlaing/music-assistant-alexa-api/tree/main/music-assistant-alexa-api"
+name: Music Assistant Alexa API (Test)
+version: "2026.12.28-test.1"
+slug: ma_alexa_api_test
+description: Experimental per-device Music Assistant user routing
+url: "https://github.com/derlbear/music-assistant-alexa-api/tree/test-per-device-ma-user/music-assistant-alexa-api"
 arch:
   - aarch64
   - amd64
@@ -31,12 +31,12 @@ schema:
   lwa_client_id: "str?"
   lwa_client_secret: "password?"
   skill_certificate_type: "list(Trusted|Wildcard|SelfSigned)?"
-image: "ghcr.io/timlaing/{arch}-addon-ma-alexa-api"
+image: "ghcr.io/derlbear/{arch}-addon-ma-alexa-api-test"
 ingress: true
 ingress_entry: status
 panel_icon: mdi:music
 homeassistant: 2025.12.5
 ports:
-  5000/tcp: 5000
+  5000/tcp: 5001
 ports_description:
   5000/tcp: "The API port"
