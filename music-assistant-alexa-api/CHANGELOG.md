@@ -1,5 +1,10 @@
 <!-- https://developers.home-assistant.io/docs/add-ons/presentation#keeping-a-changelog -->
 
+## 2026.12.28-test.7
+
+- Preserve fractional chapter start positions during navigation, round up only the final seek target.
+- Signed skill image from commit ef227203a7229f3b07a247732f04764742c8a615. All 1001 skill tests passed.
+
 ## 2026.12.28-test.6
 
 - Explicit audiobook playback starts at position zero, independently of saved progress. Resume still continues the current queue.
