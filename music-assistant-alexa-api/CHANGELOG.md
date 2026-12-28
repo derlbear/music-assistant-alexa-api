@@ -1,5 +1,12 @@
 <!-- https://developers.home-assistant.io/docs/add-ons/presentation#keeping-a-changelog -->
 
+## 2026.12.28-test.5
+
+- Respond in German to German audiobook playback requests, including search errors and ambiguity.
+- Next and previous commands seek to audiobook/podcast chapter boundaries instead of skipping the whole book. Ordinary music tracks retain their existing transport controls.
+- Preserve the existing invocation name, test add-on settings and device/user mappings.
+- Signed skill image from commit 7b003e61203c6fc3ff42e6289264b091456133eb. Live Echo chapter navigation still needs validation.
+
 ## 2026.12.28-test.4
 
 - Integrate upstream skill v2026.12.3 and add-on v2026.12.1, preserving the fork's test slug, port, user routing and invocation name.
