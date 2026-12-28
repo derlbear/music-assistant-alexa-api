@@ -1,5 +1,12 @@
 <!-- https://developers.home-assistant.io/docs/add-ons/presentation#keeping-a-changelog -->
 
+## 2026.12.28-test.6
+
+- Explicit audiobook playback starts at position zero, independently of saved progress. Resume still continues the current queue.
+- Native audiobook resume claims a fresh push for the exact mapped player and returns an AudioPlayer.Play directive directly. Slow pushes fall back to the existing PlayAudio invocation; superseded requests cannot claim newer streams.
+- Preserve the existing invocation name, test app settings and device/user mappings.
+- Signed skill image from commit 0c12ac061e5c3f4dd01ec646b78590d35f1bc603. Live Echo resume and restart validation is still required.
+
 ## 2026.12.28-test.5
 
 - Respond in German to German audiobook playback requests, including search errors and ambiguity.
