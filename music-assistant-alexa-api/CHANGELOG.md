@@ -1,5 +1,12 @@
 <!-- https://developers.home-assistant.io/docs/add-ons/presentation#keeping-a-changelog -->
 
+## 2026.12.28-test.2
+
+- Match numbered audiobook titles case-insensitively by unique title substring, keeping exact matches preferred.
+- Search the mapped Music Assistant user's library and catalogue, with a paged library fallback and diagnostic hit counts.
+- Retain the stock invocation name for compatibility with the Music Assistant Alexa provider.
+- Signed skill image from commit bf3992f87a6189137e37bf59c690a73c99a21268.
+
 ## 2026.12.28-test.1
 
 - Experimental fork: assigns a Music Assistant user to each mapped Echo for scoped search and playback.
