@@ -1,5 +1,12 @@
 <!-- https://developers.home-assistant.io/docs/add-ons/presentation#keeping-a-changelog -->
 
+## 2026.12.28-test.3
+
+- Resolve audiobook series from author metadata and require the requested episode number.
+- Accept voice queries with or without the episode label and retry catalogue search with a compact series-and-number query.
+- Keep mapped user routing and reject ambiguous titles.
+- Signed skill image from commit 8472e165ec381be80934e35290c710a032dd6d6d.
+
 ## 2026.12.28-test.2
 
 - Match numbered audiobook titles case-insensitively by unique title substring, keeping exact matches preferred.
