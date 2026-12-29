@@ -38,8 +38,10 @@ jobs:
           # from so the tests always match the baked-in application.
           ref="${base%@*}"
           tag="${ref##*:}"
-          [[ "$tag" =~ ^test-[0-9a-f]{40}$ ]] || { echo "Invalid skill test tag"; exit 1; }
-          echo "skill_ref=${tag#test-}" >> "$GITHUB_OUTPUT"
+          [[ "$tag" =~ ^(test|sha)-[0-9a-f]{40}$ ]] || { echo "Invalid skill image tag"; exit 1; }
+          skill_ref="${tag#test-}"
+          skill_ref="${skill_ref#sha-}"
+          echo "skill_ref=$skill_ref" >> "$GITHUB_OUTPUT"
       # The two steps below check out and then *execute* the skill repo's test
       # suite, so the release tag parsed out of build.yaml has to be treated as
       # untrusted input: a moved, foreign or unsigned tag would otherwise run
