@@ -1,5 +1,13 @@
 <!-- https://developers.home-assistant.io/docs/add-ons/presentation#keeping-a-changelog -->
 
+## 2026.12.29-test.10
+
+- Address maintainer review in PR #176: schema-aware audiobook restart (explicit position for API schema 102+, first chapter for earlier servers). Legacy books without usable chapter metadata may still need a newer MA server.
+- Reject incomplete or stale device/user mappings; preserve existing mappings on failed saves; fail closed when mapped-user permissions cannot be validated.
+- Cache user discovery for 15 seconds, handle users without names, and support explicitly entered user IDs when discovery is unavailable.
+- Keep existing device mappings, Alexa routines, German music and audiobook dialogues and invocation name. No interaction model changes relative to test.9; no redeployment required for this update.
+- Signed skill image from commit a2cfdb54c57f11b6b246123429c424b9e452e072. The application code passed 1139 skill tests, lint and both architecture builds before packaging. Physical Echo validation of the review fixes remains pending.
+
 ## 2026.12.29-test.9
 
 - German two-turn music dialogue for songs, artists, albums, playlists, favorites and genre-based playlist searches, using the mapped Music Assistant user and Echo player.
