@@ -1,5 +1,12 @@
 <!-- https://developers.home-assistant.io/docs/add-ons/presentation#keeping-a-changelog -->
 
+## 2026.12.29-test.11
+
+- Normalize spoken episode numbers in fallback search, preserve exact title matches and reject ambiguous results.
+- Release pending resume handoffs when worker startup or waiting fails without removing a newer handoff.
+- Six new regression cases; 1,145 tests passed, lint and both skill images passed, with no actionable CodeRabbit comments on the reviewed skill code.
+- Pin the signed skill image from `b291a9df1777d438601ae821ecbd4ddd7f00c28a`. No interaction model changes; physical Echo validation remains pending.
+
 ## 2026.12.29-test.10
 
 - Address maintainer review in PR #176: schema-aware audiobook restart (explicit position for API schema 102+, first chapter for earlier servers). Legacy books without usable chapter metadata may still need a newer MA server.
