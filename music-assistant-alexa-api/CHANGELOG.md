@@ -1,5 +1,11 @@
 <!-- https://developers.home-assistant.io/docs/add-ons/presentation#keeping-a-changelog -->
 
+## 2026.12.28-test.8
+
+- German audiobook dialog asks for a title and keeps the Alexa session open for a free search query.
+- Keeps the existing skill invocation name and device-to-user routing. Redeploy the interaction model before testing.
+- Signed skill image from commit 74098cea192c9c01a1742668c2b8eb13454b62f5. All 1004 skill tests passed.
+
 ## 2026.12.28-test.7
 
 - Preserve fractional chapter start positions during navigation, round up only the final seek target.
