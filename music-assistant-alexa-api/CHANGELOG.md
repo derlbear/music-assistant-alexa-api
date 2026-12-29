@@ -1,5 +1,10 @@
 <!-- https://developers.home-assistant.io/docs/add-ons/presentation#keeping-a-changelog -->
 
+## 2026.12.29-test.12
+
+- Add a spoken audiobook disambiguation loop: read up to three titles, keep the dialog open, and accept a number or title fragment.
+- Pin the signed skill image from `df74c2be04be60fe543d5919c01a58ebfe978e3f`. Existing exact audiobook playback remains unchanged.
+
 ## 2026.12.29-test.11
 
 - Normalize spoken episode numbers in fallback search, preserve exact title matches and reject ambiguous results.

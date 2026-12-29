@@ -14,7 +14,7 @@ Turn Amazon Echo devices into Music Assistant players. This repository packages 
 
 This branch packages the tested fork of the [Alexa skill service](https://github.com/derlbear/music-assistant-alexa-skill/tree/feature/per-device-ma-user). The upstream contribution is tracked in [PR #176](https://github.com/timlaing/music-assistant-alexa-skill/pull/176).
 
-The test add-on is currently pinned to `2026.12.29-test.11`. It supports:
+The test add-on is currently pinned to `2026.12.29-test.12`. It supports:
 
 - Separate Music Assistant players and users for each Echo, including user-scoped catalogue searches and playback.
 - Audiobook search by title, series and episode number; German responses and a two-turn audiobook dialogue.
@@ -41,7 +41,7 @@ See the [skill documentation](https://github.com/derlbear/music-assistant-alexa-
 
 ### Use the German music dialogue
 
-Say `Alexa, sage Music Assistant, wähle Musik`, then answer `Was möchtest du hören?` with your selection. For a shorter command, create an Alexa routine triggered by `Musik bitte` with the custom action `Sage Music Assistant, wähle Musik`. The audiobook routine can also use `Hörspiel bitte` as its trigger; keep its custom action unchanged. Both routines should execute on the Echo you spoke to. The music dialogue requires the German interaction model introduced in test.9; the dialogue has been tested on physical Echos. Upgrades from test.9 through test.11 do not require redeploying that model.
+Say `Alexa, sage Music Assistant, wähle Musik`, then answer `Was möchtest du hören?` with your selection. For a shorter command, create an Alexa routine triggered by `Musik bitte` with the custom action `Sage Music Assistant, wähle Musik`. The audiobook routine can also use `Hörspiel bitte` as its trigger; keep its custom action unchanged. Both routines should execute on the Echo you spoke to. The music dialogue requires the German interaction model introduced in test.9; the dialogue has been tested on physical Echos. Upgrades from test.9 through test.12 do not require redeploying that model.
 
 ## Upstream quick start
 
