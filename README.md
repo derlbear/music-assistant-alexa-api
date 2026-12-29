@@ -14,11 +14,12 @@ Turn Amazon Echo devices into Music Assistant players. This repository packages 
 
 This branch packages the tested fork of the [Alexa skill service](https://github.com/derlbear/music-assistant-alexa-skill/tree/feature/per-device-ma-user). The upstream contribution is tracked in [PR #176](https://github.com/timlaing/music-assistant-alexa-skill/pull/176).
 
-The test add-on is currently pinned to `2026.12.28-test.8`. It supports:
+The test add-on is currently pinned to `2026.12.29-test.9`. It supports:
 
 - Separate Music Assistant players and users for each Echo, including user-scoped catalogue searches and playback.
 - Audiobook search by title, series and episode number; German responses and a two-turn audiobook dialogue.
 - Starting a requested audiobook from the beginning, chapter navigation and resume.
+- German free music dialogue with a spoken title, artist, album, genre, playlist or favorites. Genres are resolved to matching catalogue playlists.
 - Concurrent playback on separately mapped devices, subject to the connected provider's account and streaming limits.
 
 ### Install or update this test add-on
@@ -37,6 +38,10 @@ The test add-on is currently pinned to `2026.12.28-test.8`. It supports:
 For a shorter phrase, create an Alexa routine triggered by `Hörspiel Kiste`, with the custom action `Sage Music Assistant, spiele das Hörspiel`. Select the requesting Echo as the execution device where supported. The internal skill invocation name stays `music assistant`.
 
 See the [skill documentation](https://github.com/derlbear/music-assistant-alexa-skill/tree/feature/per-device-ma-user#german-audiobook-dialogue). German voice playback has been tested on real Echo devices; initial playback may take longer than subsequent requests. Independent provider history attribution and rapid pause/resume are still being validated.
+
+### Use the German music dialogue
+
+Say `Alexa, sage Music Assistant, wähle Musik`, then answer `Was möchtest du hören?` with your selection. For a shorter command, create an Alexa routine triggered by `Musik bitte` with the custom action `Sage Music Assistant, wähle Musik`. The audiobook routine can also use `Hörspiel bitte` as its trigger; keep its custom action unchanged. Both routines should execute on the Echo you spoke to. The music dialogue requires the updated German interaction model and has not yet been tested on physical Echos.
 
 ## Upstream quick start
 

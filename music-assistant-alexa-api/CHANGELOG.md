@@ -1,5 +1,11 @@
 <!-- https://developers.home-assistant.io/docs/add-ons/presentation#keeping-a-changelog -->
 
+## 2026.12.29-test.9
+
+- German two-turn music dialogue for songs, artists, albums, playlists, favorites and genre-based playlist searches, using the mapped Music Assistant user and Echo player.
+- Optional `Musik bitte` routine; the existing audiobook dialogue and internal invocation remain unchanged. Redeploy the German interaction model after installing.
+- Incorporate upstream artwork and Echo Show improvements. Signed skill image from commit b0f2580666c48c571660d23288f76f2fb7afe986; all 1123 skill tests and lint passed. Live Echo validation of the music dialogue is pending.
+
 ## 2026.12.28-test.8
 
 - German audiobook dialog asks for a title and keeps the Alexa session open for a free search query.
