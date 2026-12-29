@@ -4,8 +4,8 @@
 # The tag+digest here and in the Dockerfile ARG must stay identical — see
 # AGENTS.md for the bump recipe.
 build_from:
-  aarch64: ghcr.io/derlbear/music-assistant-skill-test:sha-054cf3b7f68ad0ceed32abd71cef85fcf1b5400f@sha256:7a366edb61f9e7f91e0a8dba5f8634e76beb9b497e5ba402492be3233a183949
-  amd64: ghcr.io/derlbear/music-assistant-skill-test:sha-054cf3b7f68ad0ceed32abd71cef85fcf1b5400f@sha256:7a366edb61f9e7f91e0a8dba5f8634e76beb9b497e5ba402492be3233a183949
+  aarch64: ghcr.io/derlbear/music-assistant-skill-test:test-541c187ee72a55b0b3ab47b05aaacebebbc28783@sha256:4654ed2a2a2ffe020f720ed21c5b6335d9843de70b9b9379ecd66e7e4aa23a5b
+  amd64: ghcr.io/derlbear/music-assistant-skill-test:test-541c187ee72a55b0b3ab47b05aaacebebbc28783@sha256:4654ed2a2a2ffe020f720ed21c5b6335d9843de70b9b9379ecd66e7e4aa23a5b
 labels:
   org.opencontainers.image.title: "Home Assistant Add-on: Music Assistant Alexa API add-on"
   org.opencontainers.image.description: "Music Assistant Alexa API add-on."
