@@ -4,10 +4,10 @@
 # The tag+digest here and in the Dockerfile ARG must stay identical — see
 # AGENTS.md for the bump recipe.
 build_from:
-  aarch64: ghcr.io/timlaing/music-assistant-skill:v2026.12.0@sha256:72e19cf3a99cba4cb77f32e3fd25e1ec2203cf1bf90c2e7a8fa38b5f76da1741
-  amd64: ghcr.io/timlaing/music-assistant-skill:v2026.12.0@sha256:72e19cf3a99cba4cb77f32e3fd25e1ec2203cf1bf90c2e7a8fa38b5f76da1741
+  aarch64: ghcr.io/derlbear/music-assistant-skill-test:test-bc86d497af7ff056a5a0df1b4acf00e8ad2cf568@sha256:5a766a3ff63b5b4cced729088539393515acb37503f6b84f6b89374243d5eeee
+  amd64: ghcr.io/derlbear/music-assistant-skill-test:test-bc86d497af7ff056a5a0df1b4acf00e8ad2cf568@sha256:5a766a3ff63b5b4cced729088539393515acb37503f6b84f6b89374243d5eeee
 labels:
   org.opencontainers.image.title: "Home Assistant Add-on: Music Assistant Alexa API add-on"
   org.opencontainers.image.description: "Music Assistant Alexa API add-on."
-  org.opencontainers.image.source: "https://github.com/timlaing/music-assistant-alexa-api"
+  org.opencontainers.image.source: "https://github.com/derlbear/music-assistant-alexa-api"
   org.opencontainers.image.licenses: "Apache License 2.0"

@@ -1,5 +1,90 @@
 <!-- https://developers.home-assistant.io/docs/add-ons/presentation#keeping-a-changelog -->
 
+## 2026.12.29-test.12
+
+- Add a spoken audiobook disambiguation loop: read up to three titles, keep the dialog open, and accept a number or title fragment.
+- Pin the signed skill image from `df74c2be04be60fe543d5919c01a58ebfe978e3f`. Existing exact audiobook playback remains unchanged.
+
+## 2026.12.29-test.11
+
+- Normalize spoken episode numbers in fallback search, preserve exact title matches and reject ambiguous results.
+- Release pending resume handoffs when worker startup or waiting fails without removing a newer handoff.
+- Six new regression cases; 1,145 tests passed, lint and both skill images passed, with no actionable CodeRabbit comments on the reviewed skill code.
+- Pin the signed skill image from `b291a9df1777d438601ae821ecbd4ddd7f00c28a`. No interaction model changes; physical Echo validation remains pending.
+
+## 2026.12.29-test.10
+
+- Address maintainer review in PR #176: schema-aware audiobook restart (explicit position for API schema 102+, first chapter for earlier servers). Legacy books without usable chapter metadata may still need a newer MA server.
+- Reject incomplete or stale device/user mappings; preserve existing mappings on failed saves; fail closed when mapped-user permissions cannot be validated.
+- Cache user discovery for 15 seconds, handle users without names, and support explicitly entered user IDs when discovery is unavailable.
+- Keep existing device mappings, Alexa routines, German music and audiobook dialogues and invocation name. No interaction model changes relative to test.9; no redeployment required for this update.
+- Signed skill image from commit a2cfdb54c57f11b6b246123429c424b9e452e072. The application code passed 1139 skill tests, lint and both architecture builds before packaging. Physical Echo validation of the review fixes remains pending.
+
+## 2026.12.29-test.9
+
+- German two-turn music dialogue for songs, artists, albums, playlists, favorites and genre-based playlist searches, using the mapped Music Assistant user and Echo player.
+- Optional `Musik bitte` routine; the existing audiobook dialogue and internal invocation remain unchanged. Redeploy the German interaction model after installing.
+- Incorporate upstream artwork and Echo Show improvements. Signed skill image from commit b0f2580666c48c571660d23288f76f2fb7afe986; all 1123 skill tests and lint passed. Live Echo validation of the music dialogue is pending.
+
+## 2026.12.28-test.8
+
+- German audiobook dialog asks for a title and keeps the Alexa session open for a free search query.
+- Keeps the existing skill invocation name and device-to-user routing. Redeploy the interaction model before testing.
+- Signed skill image from commit 74098cea192c9c01a1742668c2b8eb13454b62f5. All 1004 skill tests passed.
+
+## 2026.12.28-test.7
+
+- Preserve fractional chapter start positions during navigation, round up only the final seek target.
+- Signed skill image from commit ef227203a7229f3b07a247732f04764742c8a615. All 1001 skill tests passed.
+
+## 2026.12.28-test.6
+
+- Explicit audiobook playback starts at position zero, independently of saved progress. Resume still continues the current queue.
+- Native audiobook resume claims a fresh push for the exact mapped player and returns an AudioPlayer.Play directive directly. Slow pushes fall back to the existing PlayAudio invocation; superseded requests cannot claim newer streams.
+- Preserve the existing invocation name, test app settings and device/user mappings.
+- Signed skill image from commit 0c12ac061e5c3f4dd01ec646b78590d35f1bc603. Live Echo resume and restart validation is still required.
+
+## 2026.12.28-test.5
+
+- Respond in German to German audiobook playback requests, including search errors and ambiguity.
+- Next and previous commands seek to audiobook/podcast chapter boundaries instead of skipping the whole book. Ordinary music tracks retain their existing transport controls.
+- Preserve the existing invocation name, test add-on settings and device/user mappings.
+- Signed skill image from commit 7b003e61203c6fc3ff42e6289264b091456133eb. Live Echo chapter navigation still needs validation.
+
+## 2026.12.28-test.4
+
+- Integrate upstream skill v2026.12.3 and add-on v2026.12.1, preserving the fork's test slug, port, user routing and invocation name.
+- Normalize spoken German episode numbers (including spaced compounds) before catalogue search and exact episode matching.
+- Retry compact series-and-number queries and preserve the original title search if a number-word interpretation fails.
+- Keep the stock invocation name and recommend native Echo Show metadata with APL disabled.
+- Signed skill image from commit d0aceb1b852409f2ec3189d05702947bd33f8c6c.
+
+## 2026.12.28-test.3
+
+- Resolve audiobook series from author metadata and require the requested episode number.
+- Accept voice queries with or without the episode label and retry catalogue search with a compact series-and-number query.
+- Keep mapped user routing and reject ambiguous titles.
+- Signed skill image from commit 8472e165ec381be80934e35290c710a032dd6d6d.
+
+## 2026.12.28-test.2
+
+- Match numbered audiobook titles case-insensitively by unique title substring, keeping exact matches preferred.
+- Search the mapped Music Assistant user's library and catalogue, with a paged library fallback and diagnostic hit counts.
+- Retain the stock invocation name for compatibility with the Music Assistant Alexa provider.
+- Signed skill image from commit bf3992f87a6189137e37bf59c690a73c99a21268.
+
+## 2026.12.28-test.1
+
+- Experimental fork: assigns a Music Assistant user to each mapped Echo for scoped search and playback.
+- Separate slug, image and host port 5001 keep the installed production add-on untouched.
+- Signed skill image from commit 4a842aa61f21bd0d934c9345158f8605bbc19e6c. Live multi-user Alexa/Deezer validation is still required.
+
+## Upstream 2026.12.1
+
+- Upstream bundles skill v2026.12.3, restores Music Assistant 2.11 live-page stream and transport controls, and shows native Echo Show metadata when APL is off.
+- Upstream release-drafter and Echo Show documentation updates are incorporated. The APL Video reset remains under investigation.
+- The fork retains the existing invocation name and its separate test image, version and slug.
+
 ## 2026.12.0
 
 - The bundled skill moves to the cosign-signed `ghcr.io/timlaing/music-assistant-skill:v2026.12.0` image, and the add-on adopts the same calendar version so a matching add-on/skill pair is obvious.

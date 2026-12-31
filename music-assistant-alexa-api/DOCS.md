@@ -1,4 +1,6 @@
-# Music Assistant Alexa API add-on
+# Music Assistant Alexa API (Test)
+
+**Experimental fork, not an upstream release.** Add `https://github.com/derlbear/music-assistant-alexa-api#test-per-device-ma-user` in Home Assistant. Install **Music Assistant Alexa API (Test)**. Use host port **5001** (container port stays 5000). This is a separate add-on with its own data. Do not change the active Amazon skill, Music Assistant Alexa provider or proxy routes until you are ready for a coordinated test. The original documentation below describes the upstream add-on and its default port 5000.
 
 This maintained add-on packages the [Alexa skill service](https://github.com/timlaing/music-assistant-alexa-skill) for Home Assistant Supervisor on **aarch64** and **amd64**. Add `https://github.com/timlaing/music-assistant-alexa-api` to the Add-on Store repositories and install **Music Assistant Alexa API add-on**. The development wrapper bundled in the skill repository is a separate deployment.
 

@@ -12,7 +12,9 @@ def test_addon_option_contract():
     labels = yaml.safe_load((ADDON / "translations/en.yaml").read_text())[
         "configuration"
     ]
-    assert config["slug"] == "ma_alexa_api"
+    assert config["slug"] == "ma_alexa_api_test"
+    assert config["ports"]["5000/tcp"] == 5001
+    assert config["image"] == "ghcr.io/derlbear/{arch}-addon-ma-alexa-api-test"
     assert config["arch"] == ["aarch64", "amd64"]
     assert "aws_default_region" not in config["schema"]
     assert config["schema"]["api_password"] == "password?"
@@ -38,7 +40,7 @@ def test_runtime_is_pinned():
     # digest, and the Dockerfile default must stay in sync with build.yaml.
     assert all("@sha256:" in image for image in build["build_from"].values())
     assert all(
-        image.startswith("ghcr.io/timlaing/music-assistant-skill:v")
+        image.startswith("ghcr.io/derlbear/music-assistant-skill-test:test-")
         for image in build["build_from"].values()
     )
     assert len(set(build["build_from"].values())) == 1
